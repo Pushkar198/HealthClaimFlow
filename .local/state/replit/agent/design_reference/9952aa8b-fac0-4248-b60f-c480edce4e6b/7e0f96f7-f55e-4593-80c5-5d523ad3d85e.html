@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claim Buddy - Health Insurance Claim Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0fdf4',
+                            500: '#4ADE80',
+                            600: '#16a34a',
+                            700: '#15803d'
+                        },
+                        secondary: {
+                            500: '#1E40AF',
+                            600: '#1d4ed8',
+                            700: '#1e3a8a'
+                        }
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/heroicons@2.0.16/24/outline/index.js" type="module"></script>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Navigation Header -->
+    <nav class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-primary-500 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">Claim Buddy</h1>
+                        <p class="text-xs text-gray-500">Health Insurance Claims</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button id="loginBtn" class="text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-medium">Login</button>
+                    <button class="bg-primary-500 hover:bg-primary-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div id="mainContent">
+        <!-- Landing Page -->
+        <div id="landingPage" class="min-h-screen">
+            <!-- Hero Section -->
+            <div class="bg-gradient-to-br from-primary-50 to-blue-50 py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <h1 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight mb-6">
+                                Streamline Your <span class="text-primary-600">Health Insurance</span> Claims
+                            </h1>
+                            <p class="text-xl text-gray-600 mb-8">
+                                AI-powered claim processing with automated form filling and seamless verification workflows for hospitals, patients, and insurance professionals.
+                            </p>
+                            <div class="flex flex-wrap gap-4">
+                                <button onclick="showRoleSelection()" class="bg-primary-500 hover:bg-primary-600 text-white px-6 py-3 rounded-lg text-lg font-medium transition-colors">
+                                    File a Claim
+                                </button>
+                                <button onclick="showLoginModal()" class="bg-white text-primary-600 border-2 border-primary-500 hover:bg-primary-50 px-6 py-3 rounded-lg text-lg font-medium transition-colors">
+                                    Staff Login
+                                </button>
+                            </div>
+                        </div>
+                        <div class="relative">
+                            <!-- Modern healthcare professionals discussing insurance documents -->
+                            <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Healthcare professionals discussing insurance" class="rounded-xl shadow-2xl w-full h-auto" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-xl"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl font-bold text-gray-900 mb-4">Comprehensive Claim Management</h2>
+                        <p class="text-xl text-gray-600">Built for all stakeholders in the health insurance ecosystem</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <!-- Admin Portal -->
+                        <div class="text-center p-6 bg-gray-50 rounded-xl hover:shadow-lg transition-shadow">
+                            <div class="w-16 h-16 bg-secondary-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">Admin Portal</h3>
+                            <p class="text-gray-600 text-sm">Manage agents, assign claims, and oversee the entire claim verification process</p>
+                        </div>
+                        
+                        <!-- Agent Dashboard -->
+                        <div class="text-center p-6 bg-gray-50 rounded-xl hover:shadow-lg transition-shadow">
+                            <div class="w-16 h-16 bg-primary-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">Agent Dashboard</h3>
+                            <p class="text-gray-600 text-sm">Verify assigned claims with professional medical expertise and documentation review</p>
+                        </div>
+                        
+                        <!-- Patient Portal -->
+                        <div class="text-center p-6 bg-gray-50 rounded-xl hover:shadow-lg transition-shadow">
+                            <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">Patient Portal</h3>
+                            <p class="text-gray-600 text-sm">Easy claim submission with AI-powered form filling from uploaded documents</p>
+                        </div>
+                        
+                        <!-- Hospital Portal -->
+                        <div class="text-center p-6 bg-gray-50 rounded-xl hover:shadow-lg transition-shadow">
+                            <div class="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">Hospital Portal</h3>
+                            <p class="text-gray-600 text-sm">Submit cashless and reimbursement claims with integrated billing systems</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Role Selection Modal -->
+        <div id="roleSelectionModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+            <div class="bg-white rounded-xl p-8 m-4 max-w-md w-full">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-2">Select Your Role</h2>
+                    <p class="text-gray-600">Choose how you want to access the platform</p>
+                </div>
+                <div class="space-y-3">
+                    <button onclick="showCustomerClaimForm()" class="w-full text-left p-4 border-2 border-gray-200 rounded-lg hover:border-primary-500 hover:bg-primary-50 transition-colors">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900">Individual Customer</h3>
+                                <p class="text-sm text-gray-600">Submit personal insurance claims</p>
+                            </div>
+                        </div>
+                    </button>
+                    <button onclick="showHospitalClaimForm()" class="w-full text-left p-4 border-2 border-gray-200 rounded-lg hover:border-primary-500 hover:bg-primary-50 transition-colors">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-900">Hospital</h3>
+                                <p class="text-sm text-gray-600">Submit institutional claims</p>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+                <button onclick="hideRoleSelection()" class="w-full mt-6 text-gray-600 hover:text-gray-800 py-2 text-sm font-medium">
+                    Cancel
+                </button>
+            </div>
+        </div>
+
+        <!-- Login Modal -->
+        <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+            <div class="bg-white rounded-xl p-8 m-4 max-w-md w-full">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-2">Staff Login</h2>
+                    <p class="text-gray-600">Access your professional dashboard</p>
+                </div>
+                <form id="loginForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                        <input type="email" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="Enter your email">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                        <input type="password" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="Enter your password">
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="w-4 h-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500">
+                            <span class="ml-2 text-sm text-gray-600">Remember me</span>
+                        </label>
+                        <a href="#" class="text-sm text-primary-600 hover:text-primary-500">Forgot password?</a>
+                    </div>
+                    <button type="button" onclick="handleLogin()" class="w-full bg-primary-500 hover:bg-primary-600 text-white py-2 px-4 rounded-lg font-medium transition-colors">
+                        Sign In
+                    </button>
+                </form>
+                <div class="mt-6 text-center">
+                    <p class="text-sm text-gray-600">Demo Logins:</p>
+                    <div class="mt-2 space-y-1">
+                        <button onclick="demoLogin('admin')" class="text-xs text-primary-600 hover:text-primary-500 mx-2">Admin Demo</button>
+                        <button onclick="demoLogin('agent')" class="text-xs text-primary-600 hover:text-primary-500 mx-2">Agent Demo</button>
+                    </div>
+                </div>
+                <button onclick="hideLoginModal()" class="w-full mt-6 text-gray-600 hover:text-gray-800 py-2 text-sm font-medium">
+                    Cancel
+                </button>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="adminDashboard" class="hidden min-h-screen bg-gray-50">
+            <!-- Admin Header -->
+            <div class="bg-white shadow-sm">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex justify-between items-center h-16">
+                        <div class="flex items-center space-x-4">
+                            <h1 class="text-xl font-semibold text-gray-900">Admin Dashboard</h1>
+                            <span class="px-3 py-1 bg-secondary-100 text-secondary-800 text-sm font-medium rounded-full">Administrator</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <button class="p-2 text-gray-400 hover:text-gray-600">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5-5-5h5v-12"></path>
+                                </svg>
+                            </button>
+                            <button onclick="logout()" class="text-gray-700 hover:text-red-600 px-3 py-2 text-sm font-medium">Logout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Content -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <!-- Stats Overview -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-xl shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Total Claims</p>
+                                <p class="text-2xl font-bold text-gray-900" data-mock="true">1,247</p>
+                            </div>
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Pending Review</p>
+                                <p class="text-2xl font-bold text-orange-600" data-mock="true">89</p>
+                            </div>
+                            <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Active Agents</p>
+                                <p class="text-2xl font-bold text-green-600" data-mock="true">24</p>
+                            </div>
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Approved Today</p>
+                                <p class="text-2xl font-bold text-primary-600" data-mock="true">156</p>
+                            </div>
+                            <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabs Navigation -->
+                <div class="mb-6">
+                    <div class="border-b border-gray-200">
+                        <nav class="-mb-px flex space-x-8">
+                            <button onclick="showAdminTab('claims')" id="claimsTab" class="admin-tab active py-2 px-1 border-b-2 border-primary-500 text-primary-600 font-medium text-sm">
+                                Claims Management
+                            </button>
+                            <button onclick="showAdminTab('agents')" id="agentsTab" class="admin-tab py-2 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium text-sm">
+                                Agent Management
+                            </button>
+                        </nav>
+                    </div>
+                </div>
+
+                <!-- Claims Management Tab -->
+                <div id="claimsManagement" class="admin-tab-content">
+                    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                        <div class="p-6 border-b border-gray-200">
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-lg font-semibold text-gray-900">Recent Claims</h3>
+                                <div class="flex space-x-3">
+                                    <select class="px-3 py-2 border border-gray-300 rounded-lg text-sm">
+                                        <option>All Status</option>
+                                        <option>Pending</option>
+                                        <option>Under Review</option>
+                                        <option>Approved</option>
+                                        <option>Rejected</option>
+                                    </select>
+                                    <input type="text" placeholder="Search claims..." class="px-3 py-2 border border-gray-300 rounded-lg text-sm w-64">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Claim ID</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Patient</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Hospital</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Agent</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200">
+                                    <tr data-mock="true">
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">CLM-2024-001</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">John Doe</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">City General Hospital</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">₹45,000</td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="px-2 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-800">Pending</span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Unassigned</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                            <select class="px-2 py-1 border border-gray-300 rounded text-xs">
+                                                <option>Assign Agent</option>
+                                                <option>Dr. Smith (Medical)</option>
+                                                <option>Agent Brown</option>
+                                                <option>Dr. Wilson (Medical)</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                    <tr data-mock="true">
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">CLM-2024-002</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Sarah Johnson</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Metro Medical Center</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">₹28,500</td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800">Under Review</span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Dr. Smith</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                            <button class="text-primary-600 hover:text-primary-900">View Details</button>
+                                        </td>
+                                    </tr>
+                                    <tr data-mock="true">
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">CLM-2024-003</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Michael Chen</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Regional Health System</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">₹67,200</td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Approved</span>
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Agent Brown</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                            <button class="text-primary-600 hover:text-primary-900">View Details</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Agent Management Tab -->
+                <div id="agentManagement" class="admin-tab-content hidden">
+                    <div class="grid lg:grid-cols-3 gap-8">
+                        <!-- Create Agent Form -->
+                        <div class="lg:col-span-1">
+                            <div class="bg-white rounded-xl shadow-sm p-6">
+                                <h3 class="text-lg font-semibold text-gray-900 mb-4">Create New Agent</h3>
+                                <form class="space-y-4">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                                        <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="Enter full name">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                                        <input type="email" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="Enter email address">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                                        <input type="tel" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="Enter phone number">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-1">Agent Type</label>
+                                        <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500">
+                                            <option>Regular Agent</option>
+                                            <option>Medical Professional</option>
+                                        </select>
+                                    </div>
+                                    <div id="medicalFields" class="space-y-4 hidden">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">Medical License Number</label>
+                                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="Enter license number">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">Specialization</label>
+                                            <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="Enter specialization">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-1">Experience (Years)</label>
+                                            <input type="number" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="Years of experience">
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="w-full bg-primary-500 hover:bg-primary-600 text-white py-2 px-4 rounded-lg font-medium transition-colors">
+                                        Create Agent
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                        
+                        <!-- Agents List -->
+                        <div class="lg:col-span-2">
+                            <div class="bg-white rounded-xl shadow-sm">
+                                <div class="p-6 border-b border-gray-200">
+                                    <div class="flex justify-between items-center">
+                                        <h3 class="text-lg font-semibold text-gray-900">Active Agents</h3>
+                                        <input type="text" placeholder="Search agents..." class="px-3 py-2 border border-gray-300 rounded-lg text-sm w-64">
+                                    </div>
+                                </div>
+                                
+                                <div class="divide-y divide-gray-200">
+                                    <div class="p-6 hover:bg-gray-50" data-mock="true">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center space-x-4">
+                                                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                                                    <span class="text-sm font-medium text-blue-600">DS</span>
+                                                </div>
+                                                <div>
+                                                    <h4 class="text-sm font-medium text-gray-900">Dr. Sarah Smith</h4>
+                                                    <p class="text-sm text-gray-500">Medical Professional • Cardiology</p>
+                                                    <p class="text-xs text-gray-400">sarah.smith@healthcare.com</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-center space-x-4">
+                                                <span class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Active</span>
+                                                <span class="text-sm text-gray-500">12 assigned claims</span>
+                                                <button class="text-primary-600 hover:text-primary-900 text-sm">Edit</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="p-6 hover:bg-gray-50" data-mock="true">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center space-x-4">
+                                                <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                                                    <span class="text-sm font-medium text-green-600">AB</span>
+                                                </div>
+                                                <div>
+                                                    <h4 class="text-sm font-medium text-gray-900">Agent Brown</h4>
+                                                    <p class="text-sm text-gray-500">Regular Agent</p>
+                                                    <p class="text-xs text-gray-400">agent.brown@claims.com</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-center space-x-4">
+                                                <span class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Active</span>
+                                                <span class="text-sm text-gray-500">8 assigned claims</span>
+                                                <button class="text-primary-600 hover:text-primary-900 text-sm">Edit</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="p-6 hover:bg-gray-50" data-mock="true">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center space-x-4">
+                                                <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center">
+                                                    <span class="text-sm font-medium text-purple-600">DW</span>
+                                                </div>
+                                                <div>
+                                                    <h4 class="text-sm font-medium text-gray-900">Dr. Mark Wilson</h4>
+                                                    <p class="text-sm text-gray-500">Medical Professional • Orthopedics</p>
+                                                    <p class="text-xs text-gray-400">mark.wilson@healthcare.com</p>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-center space-x-4">
+                                                <span class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Active</span>
+                                                <span class="text-sm text-gray-500">15 assigned claims</span>
+                                                <button class="text-primary-600 hover:text-primary-900 text-sm">Edit</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Agent Dashboard -->
+        <div id="agentDashboard" class="hidden min-h-screen bg-gray-50">
+            <!-- Agent Header -->
+            <div class="bg-white shadow-sm">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex justify-between items-center h-16">
+                        <div class="flex items-center space-x-4">
+                            <h1 class="text-xl font-semibold text-gray-900">Agent Dashboard</h1>
+                            <span class="px-3 py-1 bg-primary-100 text-primary-800 text-sm font-medium rounded-full">Medical Professional</span>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="text-right">
+                                <p class="text-sm font-medium text-gray-900" data-mock="true">Dr. Sarah Smith</p>
+                                <p class="text-xs text-gray-500">Cardiology Specialist</p>
+                            </div>
+                            <button onclick="logout()" class="text-gray-700 hover:text-red-600 px-3 py-2 text-sm font-medium">Logout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Agent Content -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <!-- Agent Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-xl shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Assigned Claims</p>
+                                <p class="text-2xl font-bold text-gray-900" data-mock="true">12</p>
+                            </div>
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Reviewed Today</p>
+                                <p class="text-2xl font-bold text-primary-600" data-mock="true">4</p>
+                            </div>
+                            <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm text-gray-600">Pending Review</p>
+                                <p class="text-2xl font-bold text-orange-600" data-mock="true">8</p>
+                            </div>
+                            <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                                <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Assigned Claims -->
+                <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-lg font-semibold text-gray-900">Assigned Claims</h3>
+                            <div class="flex space-x-3">
+                                <select class="px-3 py-2 border border-gray-300 rounded-lg text-sm">
+                                    <option>All Priority</option>
+                                    <option>High Priority</option>
+                                    <option>Medium Priority</option>
+                                    <option>Low Priority</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="divide-y divide-gray-200">
+                        <div class="p-6 hover:bg-gray-50" data-mock="true">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-3 h-3 bg-red-400 rounded-full"></div>
+                                    <div>
+                                        <h4 class="text-lg font-medium text-gray-900">CLM-2024-001 - John Doe</h4>
+                                        <p class="text-sm text-gray-600">City General Hospital • Cardiology Procedure</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <span class="px-2 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800">High Priority</span>
+                                    <span class="text-lg font-semibold text-gray-900">₹45,000</span>
+                                </div>
+                            </div>
+                            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                                <div class="text-sm">
+                                    <span class="text-gray-500">Submitted:</span>
+                                    <span class="text-gray-900">Jan 15, 2024</span>
+                                </div>
+                                <div class="text-sm">
+                                    <span class="text-gray-500">Treatment Date:</span>
+                                    <span class="text-gray-900">Jan 10, 2024</span>
+                                </div>
+                                <div class="text-sm">
+                                    <span class="text-gray-500">Claim Type:</span>
+                                    <span class="text-gray-900">Reimbursement</span>
+                                </div>
+                                <div class="text-sm">
+                                    <span class="text-gray-500">Patient Age:</span>
+                                    <span class="text-gray-900">45 years</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex space-x-2">
+                                    <span class="px-2 py-1 text-xs bg-blue-100 text-blue-800 rounded">Medical Records</span>
+                                    <span class="px-2 py-1 text-xs bg-green-100 text-green-800 rounded">Bills</span>
+                                    <span class="px-2 py-1 text-xs bg-purple-100 text-purple-800 rounded">Prescriptions</span>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="showClaimDetails('CLM-2024-001')" class="bg-primary-500 hover:bg-primary-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                                        Review Claim
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6 hover:bg-gray-50" data-mock="true">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                                    <div>
+                                        <h4 class="text-lg font-medium text-gray-900">CLM-2024-004 - Emily Davis</h4>
+                                        <p class="text-sm text-gray-600">Metro Medical Center • Orthopedic Surgery</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <span class="px-2 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-800">Medium Priority</span>
+                                    <span class="text-lg font-semibold text-gray-900">₹67,500</span>
+                                </div>
+                            </div>
+                            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                                <div class="text-sm">
+                                    <span class="text-gray-500">Submitted:</span>
+                                    <span class="text-gray-900">Jan 16, 2024</span>
+                                </div>
+                                <div class="text-sm">
+                                    <span class="text-gray-500">Treatment Date:</span>
+                                    <span class="text-gray-900">Jan 12, 2024</span>
+                                </div>
+                                <div class="text-sm">
+                                    <span class="text-gray-500">Claim Type:</span>
+                                    <span class="text-gray-900">Cashless</span>
+                                </div>
+                                <div class="text-sm">
+                                    <span class="text-gray-500">Patient Age:</span>
+                                    <span class="text-gray-900">32 years</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div class="flex space-x-2">
+                                    <span class="px-2 py-1 text-xs bg-blue-100 text-blue-800 rounded">Medical Records</span>
+                                    <span class="px-2 py-1 text-xs bg-green-100 text-green-800 rounded">Bills</span>
+                                    <span class="px-2 py-1 text-xs bg-orange-100 text-orange-800 rounded">Lab Reports</span>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button onclick="showClaimDetails('CLM-2024-004')" class="bg-primary-500 hover:bg-primary-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                                        Review Claim
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer Claim Form -->
+        <div id="customerClaimForm" class="hidden min-h-screen bg-gray-50 py-8">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header -->
+                <div class="text-center mb-8">
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">Submit Insurance Claim</h1>
+                    <p class="text-gray-600">Individual Customer Portal</p>
+                    <div class="mt-4 flex justify-center">
+                        <button onclick="showLanding()" class="text-primary-600 hover:text-primary-500 text-sm font-medium flex items-center">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                            </svg>
+                            Back to Home
+                        </button>
+                    </div>
+                </div>
+
+                <!-- AI Document Upload Section -->
+                <div class="bg-white rounded-xl shadow-sm p-6 mb-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h2 class="text-xl font-semibold text-gray-900">Smart Document Processing</h2>
+                            <p class="text-gray-600">Upload your medical documents and let AI pre-fill your claim form</p>
+                        </div>
+                        <div class="w-16 h-16 bg-gradient-to-br from-primary-500 to-blue-500 rounded-xl flex items-center justify-center">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <!-- File Upload Area -->
+                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-primary-400 transition-colors" id="uploadArea">
+                        <svg class="w-12 h-12 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                        </svg>
+                        <h3 class="text-lg font-medium text-gray-900 mb-2">Upload Medical Documents</h3>
+                        <p class="text-gray-600 mb-4">Drag & drop or click to upload hospital bills, discharge summary, prescriptions, and lab reports</p>
+                        <input type="file" multiple accept=".pdf,.jpg,.jpeg,.png" class="hidden" id="documentUpload">
+                        <button onclick="document.getElementById('documentUpload').click()" class="bg-primary-500 hover:bg-primary-600 text-white px-6 py-2 rounded-lg font-medium transition-colors">
+                            Choose Files
+                        </button>
+                        <p class="text-sm text-gray-500 mt-2">Supported: PDF, JPG, PNG (Max 10MB each)</p>
+                    </div>
+                    
+                    <!-- Processing Status -->
+                    <div id="processingStatus" class="hidden mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                        <div class="flex items-center">
+                            <div class="animate-spin rounded-full h-5 w-5 border-b-2 border-blue-600 mr-3"></div>
+                            <span class="text-blue-800 font-medium">Processing documents with AI... This may take a few moments.</span>
+                        </div>
+                    </div>
+                    
+                    <!-- AI Insights -->
+                    <div id="aiInsights" class="hidden mt-6 p-4 bg-green-50 border border-green-200 rounded-lg">
+                        <div class="flex items-start">
+                            <svg class="w-5 h-5 text-green-600 mt-0.5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <div>
+                                <h4 class="text-green-800 font-medium mb-2">AI Processing Complete!</h4>
+                                <p class="text-green-700 text-sm">Form has been automatically pre-filled based on your uploaded documents. Please review and confirm the details below.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Claim Form -->
+                <form class="space-y-8">
+                    <!-- Section A: Primary Insured Details -->
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <div class="flex items-center mb-6">
+                            <div class="w-8 h-8 bg-primary-500 text-white rounded-full flex items-center justify-center text-sm font-semibold mr-3">A</div>
+                            <h2 class="text-xl font-semibold text-gray-900">Primary Insured Details</h2>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Policy Number *</label>
+                                <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="Enter policy number" data-bind="policyNumber">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Certificate Number</label>
+                                <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="Enter certificate number" data-bind="certificateNumber">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Company/TPA ID</label>
+                                <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="Enter company or TPA ID" data-bind="companyId">
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
+                            <div class="grid md:grid-cols-3 gap-4">
+                                <input type="text" required class="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="Surname" data-bind="surname">
+                                <input type="text" required class="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="First Name" data-bind="firstName">
+                                <input type="text" class="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="Middle Name" data-bind="middleName">
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Address *</label>
+                            <textarea required rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="Enter complete address" data-bind="address"></textarea>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-3 gap-6 mt-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">City *</label>
+                                <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="Enter city" data-bind="city">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">State *</label>
+                                <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="Enter state" data-bind="state">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Pin Code *</label>
+                                <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="Enter pin code" data-bind="pinCode">
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6 mt-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                                <input type="tel" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="Enter phone number" data-bind="phoneNumber">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email ID *</label>
+                                <input type="email" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="Enter email address" data-bind="emailAddress">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section B: Insurance History -->
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <div class="flex items-center mb-6">
+                            <div class="w-8 h-8 bg-primary-500 text-white rounded-full flex items-center justify-center text-sm font-semibold mr-3">B</div>
+                            <h2 class="text-xl font-semibold text-gray-900">Insurance History</h2>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-3">Currently covered by any other Mediclaim/Health Insurance? *</label>
+                                <div class="flex space-x-6">
+                                    <label class="flex items-center">
+                                        <input type="radio" name="otherInsurance" value="yes" class="w-4 h-4 text-primary-600 border-gray-300 focus:ring-primary-500" data-bind="hasOtherInsurance">
+                                        <span class="ml-2 text-sm text-gray-700">Yes</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="radio" name="otherInsurance" value="no" class="w-4 h-4 text-primary-600 border-gray-300 focus:ring-primary-500" data-bind="hasOtherInsurance">
+                                        <span class="ml-2 text-sm text-gray-700">No</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Date of commencement of first Insurance</label>
+                                    <input type="date" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" data-bind="firstInsuranceDate">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Previous hospitalization in last four years?</label>
+                                    <div class="flex space-x-6 mt-2">
+                                        <label class="flex items-center">
+                                            <input type="radio" name="previousHospitalization" value="yes" class="w-4 h-4 text-primary-600 border-gray-300 focus:ring-primary-500" data-bind="hadPreviousHospitalization">
+                                            <span class="ml-2 text-sm text-gray-700">Yes</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="previousHospitalization" value="no" class="w-4 h-4 text-primary-600 border-gray-300 focus:ring-primary-500" data-bind="hadPreviousHospitalization">
+                                            <span class="ml-2 text-sm text-gray-700">No</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section C: Insured Person Details -->
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <div class="flex items-center mb-6">
+                            <div class="w-8 h-8 bg-primary-500 text-white rounded-full flex items-center justify-center text-sm font-semibold mr-3">C</div>
+                            <h2 class="text-xl font-semibold text-gray-900">Insured Person Details</h2>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Patient Name *</label>
+                                <div class="grid md:grid-cols-3 gap-4">
+                                    <input type="text" required class="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="Surname" data-bind="patientSurname">
+                                    <input type="text" required class="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="First Name" data-bind="patientFirstName">
+                                    <input type="text" class="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="Middle Name" data-bind="patientMiddleName">
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-4 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Gender *</label>
+                                    <div class="flex space-x-6 mt-2">
+                                        <label class="flex items-center">
+                                            <input type="radio" name="gender" value="male" class="w-4 h-4 text-primary-600 border-gray-300 focus:ring-primary-500" data-bind="patientGender">
+                                            <span class="ml-2 text-sm text-gray-700">Male</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="gender" value="female" class="w-4 h-4 text-primary-600 border-gray-300 focus:ring-primary-500" data-bind="patientGender">
+                                            <span class="ml-2 text-sm text-gray-700">Female</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Age (Years) *</label>
+                                    <input type="number" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="Years" data-bind="patientAgeYears">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Age (Months)</label>
+                                    <input type="number" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="Months" data-bind="patientAgeMonths">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Date of Birth</label>
+                                    <input type="date" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" data-bind="patientDateOfBirth">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Relationship to Primary Insured *</label>
+                                <select required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" data-bind="relationshipToInsured">
+                                    <option value="">Select relationship</option>
+                                    <option value="self">Self</option>
+                                    <option value="spouse">Spouse</option>
+                                    <option value="child">Child</option>
+                                    <option value="father">Father</option>
+                                    <option value="mother">Mother</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Occupation</label>
+                                <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" data-bind="patientOccupation">
+                                    <option value="">Select occupation</option>
+                                    <option value="service">Service</option>
+                                    <option value="self-employed">Self Employed</option>
+                                    <option value="homemaker">Home Maker</option>
+                                    <option value="student">Student</option>
+                                    <option value="retired">Retired</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section D: Hospitalization Details -->
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <div class="flex items-center mb-6">
+                            <div class="w-8 h-8 bg-primary-500 text-white rounded-full flex items-center justify-center text-sm font-semibold mr-3">D</div>
+                            <h2 class="text-xl font-semibold text-gray-900">Hospitalization Details</h2>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Hospital Name *</label>
+                                <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="Enter hospital name" data-bind="hospitalName">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-3">Room Category Occupied *</label>
+                                <div class="grid md:grid-cols-4 gap-4">
+                                    <label class="flex items-center">
+                                        <input type="radio" name="roomCategory" value="daycare" class="w-4 h-4 text-primary-600 border-gray-300 focus:ring-primary-500" data-bind="roomCategory">
+                                        <span class="ml-2 text-sm text-gray-700">Day Care</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="radio" name="roomCategory" value="single" class="w-4 h-4 text-primary-600 border-gray-300 focus:ring-primary-500" data-bind="roomCategory">
+                                        <span class="ml-2 text-sm text-gray-700">Single Occupancy</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="radio" name="roomCategory" value="twin" class="w-4 h-4 text-primary-600 border-gray-300 focus:ring-primary-500" data-bind="roomCategory">
+                                        <span class="ml-2 text-sm text-gray-700">Twin Sharing</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="radio" name="roomCategory" value="general" class="w-4 h-4 text-primary-600 border-gray-300 focus:ring-primary-500" data-bind="roomCategory">
+                                        <span class="ml-2 text-sm text-gray-700">3+ Beds per Room</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-3">Hospitalization due to *</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center">
+                                            <input type="radio" name="hospitalizationReason" value="injury" class="w-4 h-4 text-primary-600 border-gray-300 focus:ring-primary-500" data-bind="hospitalizationReason">
+                                            <span class="ml-2 text-sm text-gray-700">Injury</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="hospitalizationReason" value="illness" class="w-4 h-4 text-primary-600 border-gray-300 focus:ring-primary-500" data-bind="hospitalizationReason">
+                                            <span class="ml-2 text-sm text-gray-700">Illness</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="radio" name="hospitalizationReason" value="maternity" class="w-4 h-4 text-primary-600 border-gray-300 focus:ring-primary-500" data-bind="hospitalizationReason">
+                                            <span class="ml-2 text-sm text-gray-700">Maternity</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Date of Injury/Disease Detection/Delivery</label>
+                                    <input type="date" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" data-bind="diseaseDetectionDate">
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Date of Admission *</label>
+                                    <div class="flex space-x-3">
+                                        <input type="date" required class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" data-bind="admissionDate">
+                                        <input type="time" class="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" data-bind="admissionTime">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Date of Discharge *</label>
+                                    <div class="flex space-x-3">
+                                        <input type="date" required class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" data-bind="dischargeDate">
+                                        <input type="time" class="px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" data-bind="dischargeTime">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">System of Medicine</label>
+                                <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" data-bind="systemOfMedicine">
+                                    <option value="">Select system of medicine</option>
+                                    <option value="allopathy">Allopathy</option>
+                                    <option value="ayurveda">Ayurveda</option>
+                                    <option value="homeopathy">Homeopathy</option>
+                                    <option value="unani">Unani</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section E: Claim Details -->
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <div class="flex items-center mb-6">
+                            <div class="w-8 h-8 bg-primary-500 text-white rounded-full flex items-center justify-center text-sm font-semibold mr-3">E</div>
+                            <h2 class="text-xl font-semibold text-gray-900">Claim Details</h2>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <h3 class="text-lg font-medium text-gray-900 mb-4">Treatment Expenses Claimed</h3>
+                                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Pre-hospitalization expenses (₹)</label>
+                                        <input type="number" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="0.00" data-bind="preHospitalizationExpenses">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Hospitalization expenses (₹) *</label>
+                                        <input type="number" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="0.00" data-bind="hospitalizationExpenses">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Post-hospitalization expenses (₹)</label>
+                                        <input type="number" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="0.00" data-bind="postHospitalizationExpenses">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Health check-up cost (₹)</label>
+                                        <input type="number" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="0.00" data-bind="healthCheckupCost">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Ambulance charges (₹)</label>
+                                        <input type="number" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="0.00" data-bind="ambulanceCharges">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Other expenses (₹)</label>
+                                        <input type="number" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="0.00" data-bind="otherExpenses">
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-4 p-4 bg-gray-50 rounded-lg">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-lg font-semibold text-gray-900">Total Amount Claimed:</span>
+                                        <span class="text-2xl font-bold text-primary-600" id="totalAmount" data-mock="true">₹0.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Pre-hospitalization period (days)</label>
+                                    <input type="number" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="0" data-bind="preHospitalizationPeriod">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Post-hospitalization period (days)</label>
+                                    <input type="number" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="0" data-bind="postHospitalizationPeriod">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-3">Claim Type *</label>
+                                <div class="flex space-x-6">
+                                    <label class="flex items-center">
+                                        <input type="radio" name="claimType" value="reimbursement" class="w-4 h-4 text-primary-600 border-gray-300 focus:ring-primary-500" data-bind="claimType">
+                                        <span class="ml-2 text-sm text-gray-700">Reimbursement</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="radio" name="claimType" value="cashless" class="w-4 h-4 text-primary-600 border-gray-300 focus:ring-primary-500" data-bind="claimType">
+                                        <span class="ml-2 text-sm text-gray-700">Cashless</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section F: Documents Checklist -->
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <div class="flex items-center mb-6">
+                            <div class="w-8 h-8 bg-primary-500 text-white rounded-full flex items-center justify-center text-sm font-semibold mr-3">F</div>
+                            <h2 class="text-xl font-semibold text-gray-900">Required Documents</h2>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h3 class="text-lg font-medium text-gray-900 mb-4">Essential Documents</h3>
+                                <div class="space-y-3">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="w-4 h-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500" data-bind="hasClaimForm">
+                                        <span class="ml-3 text-sm text-gray-700">Claim form duly signed</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="w-4 h-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500" data-bind="hasHospitalMainBill">
+                                        <span class="ml-3 text-sm text-gray-700">Hospital main bill</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="w-4 h-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500" data-bind="hasBreakupBill">
+                                        <span class="ml-3 text-sm text-gray-700">Hospital break-up bill</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="w-4 h-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500" data-bind="hasPaymentReceipt">
+                                        <span class="ml-3 text-sm text-gray-700">Hospital bill payment receipt</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="w-4 h-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500" data-bind="hasDischargeSummary">
+                                        <span class="ml-3 text-sm text-gray-700">Hospital discharge summary</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="w-4 h-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500" data-bind="hasPharmacyBill">
+                                        <span class="ml-3 text-sm text-gray-700">Pharmacy bills</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h3 class="text-lg font-medium text-gray-900 mb-4">Additional Documents</h3>
+                                <div class="space-y-3">
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="w-4 h-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500" data-bind="hasOperationNotes">
+                                        <span class="ml-3 text-sm text-gray-700">Operation theater notes</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="w-4 h-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500" data-bind="hasECG">
+                                        <span class="ml-3 text-sm text-gray-700">ECG reports</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="w-4 h-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500" data-bind="hasInvestigationRequest">
+                                        <span class="ml-3 text-sm text-gray-700">Doctor's request for investigation</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="w-4 h-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500" data-bind="hasInvestigationReports">
+                                        <span class="ml-3 text-sm text-gray-700">Investigation reports (CT/MRI/USG/HPE)</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="w-4 h-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500" data-bind="hasPrescriptions">
+                                        <span class="ml-3 text-sm text-gray-700">Doctor's prescriptions</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="checkbox" class="w-4 h-4 text-primary-600 border-gray-300 rounded focus:ring-primary-500" data-bind="hasOtherDocs">
+                                        <span class="ml-3 text-sm text-gray-700">Others (please specify)</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Section -->
+                    <div class="bg-white rounded-xl shadow-sm p-6">
+                        <div class="text-center space-y-4">
+                            <div class="flex items-center justify-center space-x-2 text-sm text-gray-600">
+                                <svg class="w-5 h-5 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                                </svg>
+                                <span>Your information is secure and protected</span>
+                            </div>
+                            <button type="submit" data-event="click:submitClaim" class="bg-primary-500 hover:bg-primary-600 text-white px-8 py-3 rounded-lg text-lg font-medium transition-colors">
+                                Submit Claim
+                            </button>
+                            <p class="text-xs text-gray-500">By submitting this form, you confirm that all information provided is accurate and complete.</p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Hospital Claim Form (Similar structure to customer form but with hospital-specific fields) -->
+        <div id="hospitalClaimForm" class="hidden min-h-screen bg-gray-50 py-8">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header -->
+                <div class="text-center mb-8">
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">Submit Insurance Claim</h1>
+                    <p class="text-gray-600">Hospital Portal</p>
+                    <div class="mt-4 flex justify-center">
+                        <button onclick="showLanding()" class="text-primary-600 hover:text-primary-500 text-sm font-medium flex items-center">
+                            <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                            </svg>
+                            Back to Home
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hospital Information -->
+                <div class="bg-white rounded-xl shadow-sm p-6 mb-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-8 h-8 bg-red-500 text-white rounded-full flex items-center justify-center text-sm font-semibold mr-3">H</div>
+                        <h2 class="text-xl font-semibold text-gray-900">Hospital Information</h2>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Hospital Name *</label>
+                            <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="Enter hospital name" data-bind="hospitalName">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Registration Number *</label>
+                            <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="Enter registration number" data-bind="hospitalRegistrationNumber">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">NABH Accreditation</label>
+                            <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" data-bind="nabhAccreditation">
+                                <option value="">Select NABH status</option>
+                                <option value="accredited">NABH Accredited</option>
+                                <option value="not-accredited">Not NABH Accredited</option>
+                                <option value="pending">Accreditation Pending</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Contact Person *</label>
+                            <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500" placeholder="Enter contact person name" data-bind="hospitalContactPerson">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Similar sections as customer form but adapted for hospital use -->
+                <div class="text-center">
+                    <p class="text-gray-600 mb-4">Complete patient and claim information using the same sections as individual customer form</p>
+                    <button type="button" data-event="click:submitHospitalClaim" class="bg-red-500 hover:bg-red-600 text-white px-8 py-3 rounded-lg text-lg font-medium transition-colors">
+                        Submit Hospital Claim
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Claim Details Modal for Agent -->
+        <div id="claimDetailsModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+            <div class="bg-white rounded-xl p-8 m-4 max-w-4xl w-full max-h-screen overflow-y-auto">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900">Claim Details - <span id="claimId" data-mock="true">CLM-2024-001</span></h2>
+                    <button onclick="hideClaimDetails()" class="text-gray-400 hover:text-gray-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Claim Summary -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8" data-mock="true">
+                    <div class="text-center p-4 bg-blue-50 rounded-lg">
+                        <h3 class="text-sm font-medium text-blue-800">Total Amount</h3>
+                        <p class="text-2xl font-bold text-blue-900">₹45,000</p>
+                    </div>
+                    <div class="text-center p-4 bg-green-50 rounded-lg">
+                        <h3 class="text-sm font-medium text-green-800">Claim Type</h3>
+                        <p class="text-lg font-bold text-green-900">Reimbursement</p>
+                    </div>
+                    <div class="text-center p-4 bg-purple-50 rounded-lg">
+                        <h3 class="text-sm font-medium text-purple-800">Priority</h3>
+                        <p class="text-lg font-bold text-purple-900">High</p>
+                    </div>
+                    <div class="text-center p-4 bg-orange-50 rounded-lg">
+                        <h3 class="text-sm font-medium text-orange-800">Days Since Submit</h3>
+                        <p class="text-2xl font-bold text-orange-900">3</p>
+                    </div>
+                </div>
+
+                <!-- Document Review Section -->
+                <div class="mb-8">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Uploaded Documents</h3>
+                    <div class="grid md:grid-cols-3 gap-4" data-mock="true">
+                        <div class="border border-gray-200 rounded-lg p-4 hover:border-primary-300 transition-colors">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-medium text-gray-900">Hospital Bill</span>
+                                <span class="px-2 py-1 text-xs bg-green-100 text-green-800 rounded">Verified</span>
+                            </div>
+                            <p class="text-xs text-gray-500 mb-2">bill_main.pdf • 2.3 MB</p>
+                            <button class="text-primary-600 hover:text-primary-700 text-sm font-medium">View Document</button>
+                        </div>
+                        
+                        <div class="border border-gray-200 rounded-lg p-4 hover:border-primary-300 transition-colors">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-medium text-gray-900">Discharge Summary</span>
+                                <span class="px-2 py-1 text-xs bg-yellow-100 text-yellow-800 rounded">Pending</span>
+                            </div>
+                            <p class="text-xs text-gray-500 mb-2">discharge_summary.pdf • 1.8 MB</p>
+                            <button class="text-primary-600 hover:text-primary-700 text-sm font-medium">View Document</button>
+                        </div>
+                        
+                        <div class="border border-gray-200 rounded-lg p-4 hover:border-primary-300 transition-colors">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm font-medium text-gray-900">Lab Reports</span>
+                                <span class="px-2 py-1 text-xs bg-green-100 text-green-800 rounded">Verified</span>
+                            </div>
+                            <p class="text-xs text-gray-500 mb-2">lab_reports.pdf • 3.1 MB</p>
+                            <button class="text-primary-600 hover:text-primary-700 text-sm font-medium">View Document</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Agent Action Buttons -->
+                <div class="flex justify-end space-x-4">
+                    <button class="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-lg font-medium transition-colors" data-event="click:rejectClaim">
+                        Reject Claim
+                    </button>
+                    <button class="bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-2 rounded-lg font-medium transition-colors" data-event="click:requestMoreInfo">
+                        Request More Info
+                    </button>
+                    <button class="bg-primary-500 hover:bg-primary-600 text-white px-6 py-2 rounded-lg font-medium transition-colors" data-event="click:approveClaim">
+                        Approve Claim
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Application state management
+        (function() {
+            // Navigation functions
+            window.showLanding = function() {
+                hideAllSections();
+                document.getElementById('landingPage').classList.remove('hidden');
+            };
+
+            window.showRoleSelection = function() {
+                document.getElementById('roleSelectionModal').classList.remove('hidden');
+                document.getElementById('roleSelectionModal').classList.add('flex');
+            };
+
+            window.hideRoleSelection = function() {
+                document.getElementById('roleSelectionModal').classList.add('hidden');
+                document.getElementById('roleSelectionModal').classList.remove('flex');
+            };
+
+            window.showLoginModal = function() {
+                document.getElementById('loginModal').classList.remove('hidden');
+                document.getElementById('loginModal').classList.add('flex');
+            };
+
+            window.hideLoginModal = function() {
+                document.getElementById('loginModal').classList.add('hidden');
+                document.getElementById('loginModal').classList.remove('flex');
+            };
+
+            window.showCustomerClaimForm = function() {
+                hideAllSections();
+                document.getElementById('customerClaimForm').classList.remove('hidden');
+                hideRoleSelection();
+            };
+
+            window.showHospitalClaimForm = function() {
+                hideAllSections();
+                document.getElementById('hospitalClaimForm').classList.remove('hidden');
+                hideRoleSelection();
+            };
+
+            window.showAdminDashboard = function() {
+                hideAllSections();
+                document.getElementById('adminDashboard').classList.remove('hidden');
+                hideLoginModal();
+            };
+
+            window.showAgentDashboard = function() {
+                hideAllSections();
+                document.getElementById('agentDashboard').classList.remove('hidden');
+                hideLoginModal();
+            };
+
+            window.hideAllSections = function() {
+                const sections = ['landingPage', 'adminDashboard', 'agentDashboard', 'customerClaimForm', 'hospitalClaimForm'];
+                sections.forEach(section => {
+                    const element = document.getElementById(section);
+                    if (element) {
+                        element.classList.add('hidden');
+                    }
+                });
+            };
+
+            // Login functions
+            window.handleLogin = function() {
+                // TODO: Implement actual authentication logic
+                // For demo purposes, show admin dashboard
+                showAdminDashboard();
+            };
+
+            window.demoLogin = function(role) {
+                if (role === 'admin') {
+                    showAdminDashboard();
+                } else if (role === 'agent') {
+                    showAgentDashboard();
+                }
+            };
+
+            window.logout = function() {
+                showLanding();
+            };
+
+            // Admin dashboard functions
+            window.showAdminTab = function(tabName) {
+                // Remove active class from all tabs
+                document.querySelectorAll('.admin-tab').forEach(tab => {
+                    tab.classList.remove('active', 'border-primary-500', 'text-primary-600');
+                    tab.classList.add('border-transparent', 'text-gray-500');
+                });
+                
+                // Add active class to clicked tab
+                const activeTab = document.getElementById(tabName + 'Tab');
+                activeTab.classList.add('active', 'border-primary-500', 'text-primary-600');
+                activeTab.classList.remove('border-transparent', 'text-gray-500');
+                
+                // Hide all tab contents
+                document.querySelectorAll('.admin-tab-content').forEach(content => {
+                    content.classList.add('hidden');
+                });
+                
+                // Show selected tab content
+                if (tabName === 'claims') {
+                    document.getElementById('claimsManagement').classList.remove('hidden');
+                } else if (tabName === 'agents') {
+                    document.getElementById('agentManagement').classList.remove('hidden');
+                }
+            };
+
+            // Agent functions
+            window.showClaimDetails = function(claimId) {
+                document.getElementById('claimId').textContent = claimId;
+                document.getElementById('claimDetailsModal').classList.remove('hidden');
+                document.getElementById('claimDetailsModal').classList.add('flex');
+            };
+
+            window.hideClaimDetails = function() {
+                document.getElementById('claimDetailsModal').classList.add('hidden');
+                document.getElementById('claimDetailsModal').classList.remove('flex');
+            };
+
+            // File upload handling
+            document.addEventListener('DOMContentLoaded', function() {
+                const uploadInput = document.getElementById('documentUpload');
+                if (uploadInput) {
+                    uploadInput.addEventListener('change', function(e) {
+                        const files = e.target.files;
+                        if (files.length > 0) {
+                            // Show processing status
+                            document.getElementById('processingStatus').classList.remove('hidden');
+                            
+                            // Simulate AI processing
+                            setTimeout(() => {
+                                document.getElementById('processingStatus').classList.add('hidden');
+                                document.getElementById('aiInsights').classList.remove('hidden');
+                                
+                                // TODO: Implement actual AI processing with Google Gemini
+                                // For demo purposes, just show success message
+                                
+                                // Pre-fill some form fields to simulate AI functionality
+                                simulateAIPreFill();
+                            }, 3000);
+                        }
+                    });
+                }
+
+                // Agent type change handler
+                const agentTypeSelect = document.querySelector('select');
+                if (agentTypeSelect) {
+                    agentTypeSelect.addEventListener('change', function(e) {
+                        const medicalFields = document.getElementById('medicalFields');
+                        if (e.target.value === 'Medical Professional') {
+                            medicalFields.classList.remove('hidden');
+                        } else {
+                            medicalFields.classList.add('hidden');
+                        }
+                    });
+                }
+
+                // Calculate total amount
+                const expenseInputs = document.querySelectorAll('input[type="number"][data-bind*="Expenses"], input[type="number"][data-bind*="Cost"], input[type="number"][data-bind*="Charges"]');
+                expenseInputs.forEach(input => {
+                    input.addEventListener('input', calculateTotal);
+                });
+            });
+
+            function simulateAIPreFill() {
+                // Simulate AI pre-filling form fields
+                const fieldsToFill = {
+                    'input[data-bind="hospitalName"]': 'City General Hospital',
+                    'input[data-bind="patientFirstName"]': 'John',
+                    'input[data-bind="patientSurname"]': 'Doe',
+                    'input[data-bind="admissionDate"]': '2024-01-10',
+                    'input[data-bind="dischargeDate"]': '2024-01-15',
+                    'input[data-bind="hospitalizationExpenses"]': '45000'
+                };
+
+                Object.entries(fieldsToFill).forEach(([selector, value]) => {
+                    const field = document.querySelector(selector);
+                    if (field) {
+                        field.value = value;
+                        field.classList.add('bg-green-50', 'border-green-300');
+                    }
+                });
+
+                calculateTotal();
+            }
+
+            function calculateTotal() {
+                const expenseFields = [
+                    'input[data-bind="preHospitalizationExpenses"]',
+                    'input[data-bind="hospitalizationExpenses"]',
+                    'input[data-bind="postHospitalizationExpenses"]',
+                    'input[data-bind="healthCheckupCost"]',
+                    'input[data-bind="ambulanceCharges"]',
+                    'input[data-bind="otherExpenses"]'
+                ];
+
+                let total = 0;
+                expenseFields.forEach(selector => {
+                    const field = document.querySelector(selector);
+                    if (field && field.value) {
+                        total += parseFloat(field.value) || 0;
+                    }
+                });
+
+                const totalElement = document.getElementById('totalAmount');
+                if (totalElement) {
+                    totalElement.textContent = `₹${total.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+                }
+            }
+        })();
+    </script>
+</body>
+</html>
